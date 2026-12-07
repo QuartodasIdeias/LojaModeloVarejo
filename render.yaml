@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: loja-modelo-varejo
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/public/bootstrap
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3090
+      - key: SITE_URL
+        value: https://loja-modelo-varejo.onrender.com
+      - key: DEMO_MODE
+        value: "true"
+      - key: WHATSAPP_QUARTODASIDEIAS
+        value: "558179050217"
+      - key: INSTAGRAM_HANDLE
+        value: lojamodelooqdi
+      - key: LINK_SIGNING_SECRET
+        generateValue: true
+      - key: N8N_WEBHOOK_SECRET
+        generateValue: true

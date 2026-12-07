@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #09090b;
+    color: #f4f4f5;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+@keyframes kenBurns {
+  0% { filter: brightness(0.95) saturate(1.02); }
+  50% { filter: brightness(1.05) saturate(1.08); }
+  100% { filter: brightness(0.95) saturate(1.02); }
+}
+
+.ken-burns-motion {
+  animation: kenBurns 14s ease-in-out infinite;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stitched-card {
+  position: relative;
+}
+.stitched-card::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px dashed rgba(24, 24, 27, 0.12);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.product-card-glow {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.product-card-glow:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px -14px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+/* Scrollbar moderna em zinco */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #71717a;
+}
+
+.product-description h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #18181b;
+  margin-bottom: 0.75rem;
+}
+.product-description h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #18181b;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.product-description p {
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+  color: #3f3f46;
+}
+.product-description ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 1rem;
+}
+.product-description li {
+  margin-bottom: 0.35rem;
+  color: #3f3f46;
+}
+.product-description table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.875rem;
+}
+.product-description td {
+  border: 1px solid #d4d4d8;
+  padding: 0.5rem 0.75rem;
+  color: #18181b;
+}

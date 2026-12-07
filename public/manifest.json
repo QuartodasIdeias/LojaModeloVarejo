@@ -1,0 +1,15 @@
+{
+  "name": "Loja Modelo — OQDI",
+  "short_name": "Loja Modelo",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafaf9",
+  "theme_color": "#18181b",
+  "icons": [
+    {
+      "src": "/media/brand/logo-icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

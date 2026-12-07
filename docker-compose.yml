@@ -1,0 +1,25 @@
+services:
+  lojamodelo-web:
+    build: .
+    container_name: lojamodelo-platform
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./public/media:/app/public/media
+    mem_limit: 512m
+    cpus: 0.5
+    networks:
+      - n8n_default
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.lojamodelo.rule=Host(`lojamodelo.srv1266989.hstgr.cloud`)"
+      - "traefik.http.routers.lojamodelo.entrypoints=websecure"
+      - "traefik.http.routers.lojamodelo.tls=true"
+      - "traefik.http.routers.lojamodelo.tls.certresolver=mytlschallenge"
+      - "traefik.http.services.lojamodelo.loadbalancer.server.port=3090"
+
+networks:
+  n8n_default:
+    external: true
